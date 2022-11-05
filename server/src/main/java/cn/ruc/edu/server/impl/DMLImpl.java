@@ -8,10 +8,7 @@ import cn.ruc.edu.server.utils.JsonUtils;
 import cn.ruc.edu.server.utils.ResourceUtils;
 import com.google.gson.Gson;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public final class DMLImpl implements DML {
 
@@ -80,6 +77,28 @@ public final class DMLImpl implements DML {
 
     @Override
     public boolean delete(Table.Row row) {
+        DataBase dataBase = Config.dataBase;
+        Set<Table> tables = dataBase.getTables();
+        if (tables == null) return false;
+        Table table = null;
+        for (Table t : tables) {
+            if (row.getTable_name().equals(t.getTable_name())) {
+                table = t;
+                break;
+            }
+        }
+        if (table == null) return false;
+        List<Table.Row> rows = table.getRows();
+        if (rows == null) return false;
+        Iterator<Table.Row> iterator = rows.iterator();
+        while (iterator.hasNext()) {
+            Table.Row r = iterator.next();
+            if (r.getKey() == row.getKey()) {
+                iterator.remove();
+                return true;
+            }
+        }
+        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
         return false;
     }
 }

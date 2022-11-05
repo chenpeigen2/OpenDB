@@ -107,9 +107,20 @@ public final class Table {
 
         private String table_name;
 
-        public Row(List<?> values, String table_name) {
+        private int key;
+
+        public Row(List<?> values, String table_name, int key) {
             this.values = values;
             this.table_name = table_name;
+            this.key = key;
+        }
+
+        public int getKey() {
+            return key;
+        }
+
+        public void setKey(int key) {
+            this.key = key;
         }
 
         public List<?> getValues() {
