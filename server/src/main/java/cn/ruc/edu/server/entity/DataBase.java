@@ -18,11 +18,11 @@ public final class DataBase {
         this.tables = tables;
     }
 
-    public String getDb_name() {
+    public String getName() {
         return db_name;
     }
 
-    public void setDb_name(String db_name) {
+    public void setName(String db_name) {
         this.db_name = db_name;
     }
 

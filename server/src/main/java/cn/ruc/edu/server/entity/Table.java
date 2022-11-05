@@ -13,11 +13,21 @@ public final class Table {
 
     private List<Row> rows;
 
+    private String db_name;
 
-    public Table(String table_name, Date lastModify, List<Column<?>> column) {
+    public Table(String table_name, Date lastModify, List<Column<?>> column, String db_name) {
         this.table_name = table_name;
         this.lastModify = lastModify;
         this.column = column;
+        this.db_name = db_name;
+    }
+
+    public String getDb_name() {
+        return db_name;
+    }
+
+    public void setDb_name(String db_name) {
+        this.db_name = db_name;
     }
 
     public String getTable_name() {
