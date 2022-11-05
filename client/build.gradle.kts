@@ -2,7 +2,7 @@ plugins {
     id("java")
 }
 
-group = "cn.ruc.deu.client"
+group = "cn.ruc.deu.openDB.client"
 version = "1.0-SNAPSHOT"
 
 repositories {

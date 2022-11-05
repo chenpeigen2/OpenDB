@@ -70,6 +70,8 @@ public final class Table {
 
         private boolean canEmpty;
 
+
+
         public Column(String column_name, T type, boolean canEmpty) {
             this.column_name = column_name;
             this.type = type;
