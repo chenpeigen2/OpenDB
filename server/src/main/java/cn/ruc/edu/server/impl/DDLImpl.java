@@ -1,20 +1,23 @@
 package cn.ruc.edu.server.impl;
 
 import cn.ruc.edu.server.DDL;
+import cn.ruc.edu.server.entity.DataBase;
 
-public class DDLImpl implements DDL {
+public final class DDLImpl implements DDL {
+
+
     @Override
-    public boolean createDB() {
+    public boolean createDB(DataBase db) {
         return false;
     }
 
     @Override
-    public boolean alterDB() {
+    public boolean alterDB(DataBase db) {
         return false;
     }
 
     @Override
-    public boolean dropDB() {
+    public boolean dropDB(DataBase db) {
         return false;
     }
 }
