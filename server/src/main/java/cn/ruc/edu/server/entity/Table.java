@@ -1,0 +1,101 @@
+package cn.ruc.edu.server.entity;
+
+import java.util.Date;
+import java.util.List;
+
+public final class Table {
+
+    private String table_name;
+
+    private Date lastModify;
+
+    private List<Column<?>> column;
+
+    private List<Row> rows;
+
+
+    public Table(String table_name, Date lastModify, List<Column<?>> column) {
+        this.table_name = table_name;
+        this.lastModify = lastModify;
+        this.column = column;
+    }
+
+    public String getTable_name() {
+        return table_name;
+    }
+
+    public void setTable_name(String table_name) {
+        this.table_name = table_name;
+    }
+
+    public Date getLastModify() {
+        return lastModify;
+    }
+
+    public void setLastModify(Date lastModify) {
+        this.lastModify = lastModify;
+    }
+
+    public List<Column<?>> getColumn() {
+        return column;
+    }
+
+    public void setColumn(List<Column<?>> column) {
+        this.column = column;
+    }
+
+    public List<Row> getRows() {
+        return rows;
+    }
+
+    public void setRows(List<Row> rows) {
+        this.rows = rows;
+    }
+
+    static class Column<T> {
+        private String column_name;
+
+        private T type;
+
+        private boolean canEmpty;
+
+        public Column(String column_name, T type, boolean canEmpty) {
+            this.column_name = column_name;
+            this.type = type;
+            this.canEmpty = canEmpty;
+        }
+
+        public String getColumn_name() {
+            return column_name;
+        }
+
+        public void setColumn_name(String column_name) {
+            this.column_name = column_name;
+        }
+
+        public T getType() {
+            return type;
+        }
+
+        public void setType(T type) {
+            this.type = type;
+        }
+
+        public boolean isCanEmpty() {
+            return canEmpty;
+        }
+
+        public void setCanEmpty(boolean canEmpty) {
+            this.canEmpty = canEmpty;
+        }
+    }
+
+
+    static class Row {
+        List<?> values;
+
+        public Row(List<?> values) {
+            this.values = values;
+        }
+    }
+}
