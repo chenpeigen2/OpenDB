@@ -3,6 +3,7 @@ package cn.ruc.edu.server.entity;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 public final class DataBase {
 
@@ -10,9 +11,9 @@ public final class DataBase {
 
     private Date lastModify;
 
-    private List<Table> tables;
+    private Set<Table> tables;
 
-    public DataBase(String db_name, Date lastModify, List<Table> tables) {
+    public DataBase(String db_name, Date lastModify, Set<Table> tables) {
         this.db_name = db_name;
         this.lastModify = lastModify;
         this.tables = tables;
@@ -34,11 +35,11 @@ public final class DataBase {
         this.lastModify = lastModify;
     }
 
-    public List<Table> getTables() {
+    public Set<Table> getTables() {
         return tables;
     }
 
-    public void setTables(List<Table> tables) {
+    public void setTables(Set<Table> tables) {
         this.tables = tables;
     }
 }

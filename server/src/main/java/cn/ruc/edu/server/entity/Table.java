@@ -2,6 +2,7 @@ package cn.ruc.edu.server.entity;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public final class Table {
 
@@ -9,13 +10,13 @@ public final class Table {
 
     private Date lastModify;
 
-    private List<Column<?>> column;
+    private Map<Integer, Column<?>> column;
 
     private List<Row> rows;
 
     private String db_name;
 
-    public Table(String table_name, Date lastModify, List<Column<?>> column, String db_name) {
+    public Table(String table_name, Date lastModify, Map<Integer, Column<?>> column, String db_name) {
         this.table_name = table_name;
         this.lastModify = lastModify;
         this.column = column;
@@ -46,11 +47,11 @@ public final class Table {
         this.lastModify = lastModify;
     }
 
-    public List<Column<?>> getColumn() {
+    public Map<Integer, Column<?>> getColumn() {
         return column;
     }
 
-    public void setColumn(List<Column<?>> column) {
+    public void setColumn(Map<Integer, Column<?>> column) {
         this.column = column;
     }
 
@@ -62,7 +63,7 @@ public final class Table {
         this.rows = rows;
     }
 
-    static class Column<T> {
+    public static class Column<T> {
         private String column_name;
 
         private T type;

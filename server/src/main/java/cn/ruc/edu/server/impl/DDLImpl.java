@@ -7,6 +7,10 @@ import cn.ruc.edu.server.utils.JsonUtils;
 import cn.ruc.edu.server.utils.ResourceUtils;
 import com.google.gson.Gson;
 
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
+
 public final class DDLImpl implements DDL {
 
     private final Gson gson = JsonUtils.getJson();
@@ -23,17 +27,53 @@ public final class DDLImpl implements DDL {
     }
 
     @Override
-    public boolean createTable(Table db) {
-        return false;
+    public boolean createTable(Table table) {
+        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        Set<Table> tables = db.getTables();
+        if (tables == null) {
+            tables = new HashSet<>();
+            db.setTables(tables);
+        }
+        if (tables.contains(table)) return false;
+        tables.add(table);
+        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
+        return true;
     }
 
     @Override
-    public boolean dropTable(Table db) {
-        return false;
+    public boolean dropTable(Table table) {
+        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        Set<Table> tables = db.getTables();
+        if (tables == null) return false;
+        boolean flag = tables.remove(table);
+        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
+        return flag;
     }
 
     @Override
-    public boolean alterTable(Table db) {
-        return false;
+    public boolean alterTable(Table table) {
+        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        Set<Table> tables = db.getTables();
+        if (tables == null) return false;
+        if (!tables.contains(table)) return false;
+        Table original = null;
+        for (Table tt : tables) {
+            if (tt.hashCode() == table.hashCode()) {
+                original = tt;
+                break;
+            }
+        }
+        return computeDiff(original, table);
+    }
+
+    private boolean computeDiff(Table original, Table modified) {
+        if (modified.getTable_name() != null) {
+            original.setTable_name(modified.getTable_name());
+        }
+        modified.getColumn().forEach((key, value) -> {
+            original.getColumn().put(key, value);
+        });
+        original.setLastModify(new Date());
+        return true;
     }
 }
