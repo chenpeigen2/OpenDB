@@ -2,7 +2,6 @@ package cn.ruc.edu.server.impl;
 
 import cn.ruc.edu.server.Config;
 import cn.ruc.edu.server.DDL;
-import cn.ruc.edu.server.USE;
 import cn.ruc.edu.server.entity.DataBase;
 import cn.ruc.edu.server.entity.Table;
 import cn.ruc.edu.server.utils.JsonUtils;
