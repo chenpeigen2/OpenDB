@@ -10,13 +10,13 @@ public final class Table {
 
     private Date lastModify;
 
-    private Map<Integer, Column<?>> column;
+    private Map<Integer, Column> column;
 
     private List<Row> rows;
 
     private String db_name;
 
-    public Table(String table_name, Date lastModify, Map<Integer, Column<?>> column, String db_name) {
+    public Table(String table_name, Date lastModify, Map<Integer, Column> column, String db_name) {
         this.table_name = table_name;
         this.lastModify = lastModify;
         this.column = column;
@@ -47,11 +47,11 @@ public final class Table {
         this.lastModify = lastModify;
     }
 
-    public Map<Integer, Column<?>> getColumn() {
+    public Map<Integer, Column> getColumn() {
         return column;
     }
 
-    public void setColumn(Map<Integer, Column<?>> column) {
+    public void setColumn(Map<Integer, Column> column) {
         this.column = column;
     }
 
@@ -63,14 +63,14 @@ public final class Table {
         this.rows = rows;
     }
 
-    public static class Column<T> {
+    public static class Column {
         private String column_name;
 
-        private T type;
+        private Class<?> type;
 
         private boolean canEmpty;
 
-        public Column(String column_name, T type, boolean canEmpty) {
+        public Column(String column_name, Class<?> type, boolean canEmpty) {
             this.column_name = column_name;
             this.type = type;
             this.canEmpty = canEmpty;
@@ -84,11 +84,11 @@ public final class Table {
             this.column_name = column_name;
         }
 
-        public T getType() {
+        public Class<?> getType() {
             return type;
         }
 
-        public void setType(T type) {
+        public void setType(Class<?> type) {
             this.type = type;
         }
 
