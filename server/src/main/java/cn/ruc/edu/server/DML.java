@@ -4,9 +4,12 @@ import cn.ruc.edu.server.entity.Table;
 
 public interface DML {
 
-    boolean insert(Table.Column<?> column);
+    /** insert into the spec value to the table **/
+    boolean insert(Table.Row row);
 
-    boolean update(Table.Column<?> column);
+    /** update the spec value in the given row **/
+    boolean update(Table.Row row);
 
-    boolean delete(Table.Column<?> column);
+    /** delete one spec row **/
+    boolean delete(Table.Row row);
 }

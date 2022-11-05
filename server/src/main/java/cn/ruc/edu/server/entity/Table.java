@@ -70,8 +70,6 @@ public final class Table {
 
         private boolean canEmpty;
 
-
-
         public Column(String column_name, T type, boolean canEmpty) {
             this.column_name = column_name;
             this.type = type;
@@ -104,11 +102,30 @@ public final class Table {
     }
 
 
-    static class Row {
-        List<?> values;
+    public static class Row {
+        private List<?> values;
 
-        public Row(List<?> values) {
+        private String table_name;
+
+        public Row(List<?> values, String table_name) {
             this.values = values;
+            this.table_name = table_name;
+        }
+
+        public List<?> getValues() {
+            return values;
+        }
+
+        public void setValues(List<?> values) {
+            this.values = values;
+        }
+
+        public String getTable_name() {
+            return table_name;
+        }
+
+        public void setTable_name(String table_name) {
+            this.table_name = table_name;
         }
     }
 }
