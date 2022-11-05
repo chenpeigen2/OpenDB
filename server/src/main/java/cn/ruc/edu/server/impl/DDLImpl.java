@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
-public final class DDLImpl implements DDL, USE {
+public final class DDLImpl implements DDL {
 
     private final Gson gson = JsonUtils.getJson();
 

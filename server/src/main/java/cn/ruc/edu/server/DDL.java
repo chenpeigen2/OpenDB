@@ -6,7 +6,7 @@ import cn.ruc.edu.server.entity.Table;
 /**
  * Data Definition Language
  */
-public interface DDL {
+public interface DDL extends USE {
 
     /** create the db **/
     boolean createDB(DataBase db);
