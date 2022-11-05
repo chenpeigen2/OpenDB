@@ -37,7 +37,7 @@ public final class DMLImpl implements DML {
         return true;
     }
 
-    public boolean checkType(Table table, Table.Row row) {
+    private boolean checkType(Table table, Table.Row row) {
         Map<Integer, Table.Column> columns = table.getColumn();
         List<?> values = row.getValues();
         int len = values.size();
@@ -51,7 +51,7 @@ public final class DMLImpl implements DML {
         return true;
     }
 
-    public boolean checkEmpty(Table table, Table.Row row) {
+    private boolean checkEmpty(Table table, Table.Row row) {
         Map<Integer, Table.Column> columns = table.getColumn();
         List<?> values = row.getValues();
         int len = values.size();
