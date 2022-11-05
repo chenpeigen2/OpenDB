@@ -32,7 +32,7 @@ public final class DMLImpl implements DML {
             rows = new ArrayList<>();
             table.setRows(rows);
         }
-        if (checkType(table, row) && checkEmpty(table, row)) {
+        if (checkKey(table, row) && checkType(table, row) && checkEmpty(table, row)) {
             rows.add(row);
         } else {
             return false;
@@ -55,6 +55,14 @@ public final class DMLImpl implements DML {
         return true;
     }
 
+    private boolean checkKey(Table table, Table.Row row) {
+        List<Table.Row> rows = table.getRows();
+        for (Table.Row r : rows) {
+            if (r.getKey() == row.getKey()) return false;
+        }
+        return true;
+    }
+
     private boolean checkEmpty(Table table, Table.Row row) {
         Map<Integer, Table.Column> columns = table.getColumn();
         List<?> values = row.getValues();
@@ -72,6 +80,41 @@ public final class DMLImpl implements DML {
 
     @Override
     public boolean update(Table.Row row) {
+        DataBase dataBase = Config.dataBase;
+        Set<Table> tables = dataBase.getTables();
+        if (tables == null) return false;
+        Table table = null;
+        for (Table t : tables) {
+            if (row.getTable_name().equals(t.getTable_name())) {
+                table = t;
+                break;
+            }
+        }
+        if (table == null) return false;
+        List<Table.Row> rows = table.getRows();
+        if (rows == null) return false;
+        for (Table.Row r : rows) {
+            if (r.getKey() == row.getKey()) {
+                List<?> values = r.getValues();
+                List<Object> valuesCopy = new ArrayList<>(values);
+                List<?> changedValues = row.getValues();
+                int len = changedValues.size();
+                for (int i = 0; i < len; i++) {
+                    if (changedValues.get(i) != null) {
+                        Object obj = changedValues.get(i);
+                        valuesCopy.set(i, obj);
+                    }
+                }
+                r.setValues(valuesCopy);
+                if (checkKey(table, row) && checkType(table, row) && checkEmpty(table, row)) {
+                    return true;
+                } else {
+                    r.setValues(values); // rollback
+                    return false;
+                }
+            }
+        }
+        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
         return false;
     }
 
