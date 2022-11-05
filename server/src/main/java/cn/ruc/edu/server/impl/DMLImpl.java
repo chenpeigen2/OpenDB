@@ -4,6 +4,9 @@ import cn.ruc.edu.server.Config;
 import cn.ruc.edu.server.DML;
 import cn.ruc.edu.server.entity.DataBase;
 import cn.ruc.edu.server.entity.Table;
+import cn.ruc.edu.server.utils.JsonUtils;
+import cn.ruc.edu.server.utils.ResourceUtils;
+import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +14,9 @@ import java.util.Map;
 import java.util.Set;
 
 public final class DMLImpl implements DML {
+
+    private final Gson gson = JsonUtils.getJson();
+
     @Override
     public boolean insert(Table.Row row) {
         DataBase dataBase = Config.dataBase;
@@ -34,6 +40,7 @@ public final class DMLImpl implements DML {
         } else {
             return false;
         }
+        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
         return true;
     }
 
