@@ -45,6 +45,7 @@ public final class DDLImpl implements DDL {
             db.setTables(tables);
         }
         if (tables.contains(table)) return false;
+        table.setLastModify(new Date());
         tables.add(table);
         ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
         return true;
@@ -56,7 +57,7 @@ public final class DDLImpl implements DDL {
         Set<Table> tables = db.getTables();
         if (tables == null) return false;
         boolean flag = tables.remove(table);
-        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
+        if (flag) ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
         return flag;
     }
 
@@ -73,7 +74,9 @@ public final class DDLImpl implements DDL {
                 break;
             }
         }
-        return computeDiff(original, table);
+        boolean flag = computeDiff(original, table);
+        if (flag) ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
+        return flag;
     }
 
     private boolean computeDiff(Table original, Table modified) {

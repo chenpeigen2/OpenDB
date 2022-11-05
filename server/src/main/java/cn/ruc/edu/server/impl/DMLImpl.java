@@ -107,6 +107,7 @@ public final class DMLImpl implements DML {
                 }
                 r.setValues(valuesCopy);
                 if (checkKey(table, row) && checkType(table, row) && checkEmpty(table, row)) {
+                    ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
                     return true;
                 } else {
                     r.setValues(values); // rollback
@@ -114,7 +115,6 @@ public final class DMLImpl implements DML {
                 }
             }
         }
-        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
         return false;
     }
 
@@ -138,10 +138,10 @@ public final class DMLImpl implements DML {
             Table.Row r = iterator.next();
             if (r.getKey() == row.getKey()) {
                 iterator.remove();
+                ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
                 return true;
             }
         }
-        ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
         return false;
     }
 }
