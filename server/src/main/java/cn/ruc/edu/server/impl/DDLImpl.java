@@ -1,6 +1,8 @@
 package cn.ruc.edu.server.impl;
 
+import cn.ruc.edu.server.Config;
 import cn.ruc.edu.server.DDL;
+import cn.ruc.edu.server.USE;
 import cn.ruc.edu.server.entity.DataBase;
 import cn.ruc.edu.server.entity.Table;
 import cn.ruc.edu.server.utils.JsonUtils;
@@ -11,9 +13,18 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
-public final class DDLImpl implements DDL {
+public final class DDLImpl implements DDL, USE {
 
     private final Gson gson = JsonUtils.getJson();
+
+    @Override
+    public boolean useDB(String db_name) {
+        DataBase db = gson.fromJson(ResourceUtils.getContent(db_name), DataBase.class);
+        if (db == null) return false;
+        Config.dataBase = db;
+        Config.db_name = db_name;
+        return true;
+    }
 
     @Override
     public boolean createDB(DataBase db) {
@@ -28,7 +39,7 @@ public final class DDLImpl implements DDL {
 
     @Override
     public boolean createTable(Table table) {
-        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        DataBase db = Config.dataBase;
         Set<Table> tables = db.getTables();
         if (tables == null) {
             tables = new HashSet<>();
@@ -42,7 +53,7 @@ public final class DDLImpl implements DDL {
 
     @Override
     public boolean dropTable(Table table) {
-        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        DataBase db = Config.dataBase;
         Set<Table> tables = db.getTables();
         if (tables == null) return false;
         boolean flag = tables.remove(table);
@@ -52,7 +63,7 @@ public final class DDLImpl implements DDL {
 
     @Override
     public boolean alterTable(Table table) {
-        DataBase db = gson.fromJson(ResourceUtils.getContent(table.getDb_name()), DataBase.class);
+        DataBase db = Config.dataBase;
         Set<Table> tables = db.getTables();
         if (tables == null) return false;
         if (!tables.contains(table)) return false;
