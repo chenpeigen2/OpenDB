@@ -3,6 +3,7 @@ package cn.ruc.edu.server.impl.api;
 import cn.ruc.edu.server.api.SQLClient;
 import cn.ruc.edu.server.api.SQLResponse;
 import cn.ruc.edu.server.engiene.ParseEngine;
+import cn.ruc.edu.server.exception.ConnectException;
 
 public class SQLClientImpl implements SQLClient {
 
@@ -16,6 +17,8 @@ public class SQLClientImpl implements SQLClient {
 
     private int port;
 
+    private boolean connect = false;
+
     public void setUrl(String url) {
         this.url = url;
     }
@@ -27,11 +30,12 @@ public class SQLClientImpl implements SQLClient {
 
     @Override
     public boolean connect() {
-        return false;
+        return connect;
     }
 
     @Override
     public SQLResponse execute(String sql) {
+        if (!connect) throw new ConnectException("error connect");
         mPraseEngine.execute(sql);
         return null;
     }
