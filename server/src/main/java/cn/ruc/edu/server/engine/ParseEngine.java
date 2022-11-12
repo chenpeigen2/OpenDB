@@ -1,8 +1,17 @@
 package cn.ruc.edu.server.engine;
 
+
+import cn.ruc.edu.server.DDL;
+import cn.ruc.edu.server.DML;
+import cn.ruc.edu.server.Factory;
 import cn.ruc.edu.server.api.SQLConstant;
 
 public class ParseEngine {
+
+    private final DDL ddl = Factory.getDDL();
+
+    private final DML dml = Factory.getDML();
+
     public void execute(String sql) {
         switch (sql) {
             case SQLConstant.CREATE_DB -> {

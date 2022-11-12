@@ -4,13 +4,18 @@ import cn.ruc.edu.server.impl.DDLImpl;
 import cn.ruc.edu.server.impl.DMLImpl;
 
 public final class Factory {
+    private static DDL ddl;
+    private static DML dml;
+
     private Factory() { }
 
     public static synchronized DDL getDDL() {
-        return new DDLImpl();
+        if (ddl == null) ddl = new DDLImpl();
+        return ddl;
     }
 
     public static synchronized DML getDML() {
-        return new DMLImpl();
+        if (dml == null) dml = new DMLImpl();
+        return dml;
     }
 }
