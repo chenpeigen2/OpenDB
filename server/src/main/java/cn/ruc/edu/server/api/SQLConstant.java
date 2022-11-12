@@ -10,6 +10,8 @@ public interface SQLConstant {
     /**
      * ddl impl
      */
+
+    String USE_DB = "use database monkey";
     String CREATE_DB = "create database monkey";
     String DROP_DB = "drop monkey";
     String CREATE_TABLE = """
@@ -28,5 +30,17 @@ public interface SQLConstant {
     String ALTER_TABLE = """
             alter table stuinfo add hobby VARCHAR(20)
                         
+            """;
+
+    /**
+     * dml impl
+     */
+    String INSERT = """
+            """;
+
+    String UPDATE = """
+            """;
+
+    String DELETE = """
             """;
 }

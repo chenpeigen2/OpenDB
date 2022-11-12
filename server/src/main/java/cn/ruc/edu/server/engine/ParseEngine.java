@@ -21,6 +21,9 @@ public class ParseEngine {
 
     public boolean execute(String sql) {
         switch (sql) {
+            case SQLConstant.USE_DB -> {
+                return ddl.useDB("monkey");
+            }
             case SQLConstant.CREATE_DB -> {
                 DataBase dataBase = new DataBase("monkey", new Date(), null);
                 return ddl.createDB(dataBase);
