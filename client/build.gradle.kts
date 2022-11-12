@@ -1,5 +1,8 @@
+import com.google.protobuf.gradle.id
+
 plugins {
     id("java")
+    id("com.google.protobuf") version "0.9.1"
 }
 
 group = "cn.ruc.deu.openDB.client"
@@ -9,11 +12,52 @@ repositories {
     mavenCentral()
 }
 
+val grpcVersion = "1.50.2" // CURRENT_GRPC_VERSION
+val protobufVersion = "3.21.7"
+val protocVersion = protobufVersion
+
 dependencies {
+    implementation("com.google.code.gson:gson:2.10")
+    implementation("commons-io:commons-io:2.11.0")
+    implementation("io.grpc:grpc-protobuf:$grpcVersion")
+    implementation("io.grpc:grpc-stub:$grpcVersion")
+    compileOnly("org.apache.tomcat:annotations-api:6.0.53")
+    implementation("com.google.protobuf:protobuf-java-util:$protobufVersion")
+    runtimeOnly("io.grpc:grpc-netty-shaded:$grpcVersion")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.1")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.1")
 }
 
 tasks.getByName<Test>("test") {
     useJUnitPlatform()
+}
+
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:$protocVersion"
+    }
+
+
+    plugins {
+        id("grpc") {
+            artifact = "io.grpc:protoc-gen-grpc-java:$grpcVersion"
+        }
+    }
+
+    generateProtoTasks {
+        all().forEach {
+            it.plugins {
+                id("grpc") {}
+            }
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir("build/generated/source/proto/main/grpc")
+            srcDir("build/generated/source/proto/main/java")
+        }
+    }
 }
