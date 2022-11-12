@@ -1,4 +1,4 @@
-package cn.ruc.edu.server.engiene;
+package cn.ruc.edu.server.engine;
 
 import cn.ruc.edu.server.api.SQLConstant;
 

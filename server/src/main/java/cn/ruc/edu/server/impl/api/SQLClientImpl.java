@@ -2,7 +2,7 @@ package cn.ruc.edu.server.impl.api;
 
 import cn.ruc.edu.server.api.SQLClient;
 import cn.ruc.edu.server.api.SQLResponse;
-import cn.ruc.edu.server.engiene.ParseEngine;
+import cn.ruc.edu.server.engine.ParseEngine;
 import cn.ruc.edu.server.exception.ConnectException;
 
 public class SQLClientImpl implements SQLClient {
