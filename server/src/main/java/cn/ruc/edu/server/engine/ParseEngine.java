@@ -1,10 +1,17 @@
 package cn.ruc.edu.server.engine;
 
 
+import cn.ruc.edu.server.Config;
 import cn.ruc.edu.server.DDL;
 import cn.ruc.edu.server.DML;
 import cn.ruc.edu.server.Factory;
 import cn.ruc.edu.server.api.SQLConstant;
+import cn.ruc.edu.server.entity.DataBase;
+import cn.ruc.edu.server.entity.Table;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ParseEngine {
 
@@ -12,22 +19,33 @@ public class ParseEngine {
 
     private final DML dml = Factory.getDML();
 
-    public void execute(String sql) {
+    public boolean execute(String sql) {
         switch (sql) {
             case SQLConstant.CREATE_DB -> {
-                System.out.println(5);
+                DataBase dataBase = new DataBase("monkey", new Date(), null);
+                return ddl.createDB(dataBase);
             }
             case SQLConstant.DROP_DB -> {
-                System.out.println(4);
+                DataBase dataBase = new DataBase("monkey", null, null);
+                return ddl.dropDB(dataBase);
             }
             case SQLConstant.CREATE_TABLE -> {
-                System.out.println(3);
+                Map<Integer, Table.Column> columnMap = new HashMap<>();
+                columnMap.put(0, new Table.Column("stuId", int.class, false));
+                columnMap.put(1, new Table.Column("stuName", String.class, false));
+                columnMap.put(2, new Table.Column("gender", char.class, false));
+                columnMap.put(3, new Table.Column("bornDate", Date.class, false));
+                Table table = new Table("stuinfo", new Date(), columnMap, Config.db_name);
+                return ddl.createTable(table);
             }
             case SQLConstant.DROP_TABLE -> {
-                System.out.println(2);
+                return ddl.dropTable(new Table("stuinfo", null, null, null));
             }
             case SQLConstant.ALTER_TABLE -> {
-                System.out.println(1);
+                Map<Integer, Table.Column> columnMap = new HashMap<>();
+                columnMap.put(4, new Table.Column("stuId", int.class, false));
+                Table table = new Table("stuinfo", new Date(), columnMap, Config.db_name);
+                return ddl.alterTable(table);
             }
             default -> {
                 throw new IllegalArgumentException("do not support");

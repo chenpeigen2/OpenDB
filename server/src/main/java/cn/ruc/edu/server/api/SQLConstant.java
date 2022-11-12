@@ -2,18 +2,31 @@ package cn.ruc.edu.server.api;
 
 /**
  * constant for execute
+ * <p>
+ * because we expect that start from zero to one to build a string engine is really difficult,
+ * we assume every command is known by users
  */
 public interface SQLConstant {
     /**
      * ddl impl
      */
-    String CREATE_DB = "create monkey";
+    String CREATE_DB = "create database monkey";
     String DROP_DB = "drop monkey";
     String CREATE_TABLE = """
-            create table
+                CREATE TABLE stuinfo(
+                    stuId INT,#学生编号
+                    stuName VARCHAR(20),#姓名
+                    gender CHAR,#性别
+                    bornDate DATETIME#生日
+                );
             """;
-    String DROP_TABLE = "drop table banana";
+    String DROP_TABLE = "drop table stuinfo";
+
+    /**
+     * now only support add a column
+     */
     String ALTER_TABLE = """
-            alter table
+            alter table stuinfo add hobby VARCHAR(20)
+                        
             """;
 }
