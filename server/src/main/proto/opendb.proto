@@ -5,6 +5,7 @@ option java_package = "cn.ruc.edu.opendb.rpc";
 option java_outer_classname = "OpenDBProto";
 option objc_class_prefix = "HLW";
 
+// define using as an import
 package rpc;
 
 service OpenDBService {
