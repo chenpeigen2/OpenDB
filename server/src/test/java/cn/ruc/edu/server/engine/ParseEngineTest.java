@@ -1,0 +1,48 @@
+package cn.ruc.edu.server.engine;
+
+import cn.ruc.edu.server.api.SQLConstant;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ParseEngineTest {
+
+    private final ParseEngine parseEngine = new ParseEngine();
+
+    /**
+     * test for create the database
+     */
+    @Test
+    public void test01() {
+        boolean flag = parseEngine.execute(SQLConstant.CREATE_DB);
+        assertTrue(flag);
+    }
+
+    /**
+     * test for drop the database
+     */
+    @Test
+    public void test02() {
+        boolean flag = parseEngine.execute(SQLConstant.DROP_DB);
+        assertTrue(flag);
+    }
+
+    /**
+     * test for use database
+     */
+    @Test
+    public void test03() {
+        boolean flag = parseEngine.execute(SQLConstant.USE_DB);
+        assertTrue(flag);
+    }
+
+    /**
+     *
+     */
+    @Test
+    public void test04() {
+        test03(); // use it
+        boolean flag = parseEngine.execute(SQLConstant.CREATE_TABLE);
+        assertTrue(flag);
+    }
+}

@@ -36,6 +36,7 @@ public interface SQLConstant {
      * dml impl
      */
     String INSERT = """
+            insert into stuinfo values (1,"peter","男","2000-1-1")
             """;
 
     String UPDATE = """
