@@ -21,6 +21,7 @@ dependencies {
     implementation("commons-io:commons-io:2.11.0")
     implementation("io.grpc:grpc-protobuf:$grpcVersion")
     implementation("io.grpc:grpc-stub:$grpcVersion")
+    implementation("com.google.guava:guava:31.1-jre")
     compileOnly("org.apache.tomcat:annotations-api:6.0.53")
     implementation("com.google.protobuf:protobuf-java-util:$protobufVersion")
     runtimeOnly("io.grpc:grpc-netty-shaded:$grpcVersion")
