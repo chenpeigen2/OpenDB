@@ -85,4 +85,14 @@ class ParseEngineTest {
         boolean flag = parseEngine.execute(SQLConstant.UPDATE);
         assertTrue(flag);
     }
+
+    /**
+     * test for delete data
+     */
+    @Test
+    public void test09() {
+        test03(); // use it
+        boolean flag = parseEngine.execute(SQLConstant.DELETE);
+        assertTrue(flag);
+    }
 }

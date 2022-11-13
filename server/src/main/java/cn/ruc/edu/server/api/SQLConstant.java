@@ -44,5 +44,6 @@ public interface SQLConstant {
             """;
 
     String DELETE = """
+            delete stuinfo where id = '1'
             """;
 }

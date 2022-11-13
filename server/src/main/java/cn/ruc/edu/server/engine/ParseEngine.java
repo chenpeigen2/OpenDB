@@ -66,6 +66,10 @@ public class ParseEngine {
                 Table.Row row = new Table.Row(values, "stuinfo", 1);
                 return dml.update(row);
             }
+            case SQLConstant.DELETE -> {
+                Table.Row row = new Table.Row(null, "stuinfo", 1);
+                return dml.delete(row);
+            }
             default -> {
                 throw new IllegalArgumentException("do not support");
             }
