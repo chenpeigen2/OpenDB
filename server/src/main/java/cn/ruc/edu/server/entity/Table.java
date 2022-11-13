@@ -1,5 +1,7 @@
 package cn.ruc.edu.server.entity;
 
+import com.google.common.base.Objects;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +23,19 @@ public final class Table {
         this.lastModify = lastModify;
         this.column = column;
         this.db_name = db_name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Table table = (Table) o;
+        return Objects.equal(table_name, table.table_name) && Objects.equal(db_name, table.db_name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(table_name, db_name);
     }
 
     public String getDb_name() {

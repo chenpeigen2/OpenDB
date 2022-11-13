@@ -40,7 +40,7 @@ public class ParseEngine {
                 return ddl.createTable(table);
             }
             case SQLConstant.DROP_TABLE -> {
-                return ddl.dropTable(new Table("stuinfo", null, null, null));
+                return ddl.dropTable(new Table("stuinfo", null, null, Config.db_name));
             }
             case SQLConstant.ALTER_TABLE -> {
                 Map<Integer, Table.Column> columnMap = new HashMap<>();

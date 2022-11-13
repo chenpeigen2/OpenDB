@@ -55,6 +55,7 @@ public final class DDLImpl implements DDL {
     public boolean dropTable(Table table) {
         DataBase db = Config.dataBase;
         Set<Table> tables = db.getTables();
+        System.out.println(tables);
         if (tables == null) return false;
         boolean flag = tables.remove(table);
         if (flag) ResourceUtils.writeContent(table.getDb_name(), gson.toJson(db));
