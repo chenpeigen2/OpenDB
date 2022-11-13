@@ -55,4 +55,14 @@ class ParseEngineTest {
         boolean flag = parseEngine.execute(SQLConstant.DROP_TABLE);
         assertTrue(flag);
     }
+
+    /**
+     * test for alter table
+     */
+    @Test
+    public void test06() {
+        test03(); // use it
+        boolean flag = parseEngine.execute(SQLConstant.ALTER_TABLE);
+        assertTrue(flag);
+    }
 }
