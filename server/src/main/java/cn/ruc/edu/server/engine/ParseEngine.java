@@ -9,9 +9,7 @@ import cn.ruc.edu.server.api.SQLConstant;
 import cn.ruc.edu.server.entity.DataBase;
 import cn.ruc.edu.server.entity.Table;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ParseEngine {
 
@@ -49,6 +47,15 @@ public class ParseEngine {
                 columnMap.put(4, new Table.Column("stuId", int.class, false));
                 Table table = new Table("stuinfo", new Date(), columnMap, Config.db_name);
                 return ddl.alterTable(table);
+            }
+            case SQLConstant.INSERT -> {
+                List<Object> values = new ArrayList<>();
+                values.add(1);
+                values.add("peter");
+                values.add('a'); // a means 男 b means 女
+                values.add(new Date());
+                Table.Row row = new Table.Row(values, "stuinfo", 1);
+                return dml.insert(row);
             }
             default -> {
                 throw new IllegalArgumentException("do not support");
