@@ -106,7 +106,7 @@ public final class DMLImpl implements DML {
                     }
                 }
                 r.setValues(valuesCopy);
-                if (checkKey(table, row) && checkType(table, row) && checkEmpty(table, row)) {
+                if (!checkKey(table, row) && checkType(table, row) && checkEmpty(table, row)) {
                     ResourceUtils.writeContent(table.getDb_name(), gson.toJson(dataBase));
                     return true;
                 } else {

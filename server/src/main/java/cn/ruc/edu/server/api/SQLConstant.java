@@ -40,6 +40,7 @@ public interface SQLConstant {
             """;
 
     String UPDATE = """
+            update stuinfo set name = "chan" gender = "女" where id = '1'
             """;
 
     String DELETE = """

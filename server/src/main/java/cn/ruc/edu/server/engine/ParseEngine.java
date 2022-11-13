@@ -57,6 +57,15 @@ public class ParseEngine {
                 Table.Row row = new Table.Row(values, "stuinfo", 1);
                 return dml.insert(row);
             }
+            case SQLConstant.UPDATE -> {
+                List<Object> values = new ArrayList<>();
+                values.add(1);
+                values.add("chan");
+                values.add('b'); // a means 男 b means 女
+                values.add(new Date());
+                Table.Row row = new Table.Row(values, "stuinfo", 1);
+                return dml.update(row);
+            }
             default -> {
                 throw new IllegalArgumentException("do not support");
             }
