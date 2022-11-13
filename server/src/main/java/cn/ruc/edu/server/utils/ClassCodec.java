@@ -17,6 +17,32 @@ public class ClassCodec implements JsonSerializer<Class<?>>, JsonDeserializer<Cl
     public Class<?> deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
         try {
             String str = json.getAsString();
+            switch (str) {
+                case "byte" -> {
+                    return byte.class;
+                }
+                case "short" -> {
+                    return short.class;
+                }
+                case "int" -> {
+                    return int.class;
+                }
+                case "long" -> {
+                    return long.class;
+                }
+                case "float" -> {
+                    return float.class;
+                }
+                case "double" -> {
+                    return double.class;
+                }
+                case "boolean" -> {
+                    return boolean.class;
+                }
+                case "char" -> {
+                    return char.class;
+                }
+            }
             return Class.forName(str);
         } catch (ClassNotFoundException e) {
             throw new JsonParseException(e);
