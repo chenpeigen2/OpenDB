@@ -32,9 +32,9 @@ public class ParseEngine {
             }
             case SQLConstant.CREATE_TABLE -> {
                 Map<Integer, Table.Column> columnMap = new HashMap<>();
-                columnMap.put(0, new Table.Column("stuId", int.class, false));
+                columnMap.put(0, new Table.Column("stuId", Integer.class, false));
                 columnMap.put(1, new Table.Column("stuName", String.class, false));
-                columnMap.put(2, new Table.Column("gender", char.class, false));
+                columnMap.put(2, new Table.Column("gender", Character.class, false));
                 columnMap.put(3, new Table.Column("bornDate", Date.class, false));
                 Table table = new Table("stuinfo", new Date(), columnMap, Config.db_name);
                 return ddl.createTable(table);
@@ -44,7 +44,7 @@ public class ParseEngine {
             }
             case SQLConstant.ALTER_TABLE -> {
                 Map<Integer, Table.Column> columnMap = new HashMap<>();
-                columnMap.put(4, new Table.Column("stuId", int.class, false));
+                columnMap.put(4, new Table.Column("stuId", Integer.class, false));
                 Table table = new Table("stuinfo", new Date(), columnMap, Config.db_name);
                 return ddl.alterTable(table);
             }
