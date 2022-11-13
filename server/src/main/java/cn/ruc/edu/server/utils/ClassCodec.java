@@ -4,6 +4,9 @@ import com.google.gson.*;
 
 import java.lang.reflect.Type;
 
+/**
+ * serializer for class
+ */
 public class ClassCodec implements JsonSerializer<Class<?>>, JsonDeserializer<Class<?>> {
     public static void main(String[] args) {
         Gson gson = new GsonBuilder().registerTypeAdapter(Class.class, new ClassCodec()).create();
