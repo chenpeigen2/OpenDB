@@ -1,4 +1,4 @@
-package cn.ruc.edu.server.proto;
+package cn.ruc.edu.server;
 
 import cn.ruc.edu.opendb.rpc.OpenDBServiceGrpc;
 import cn.ruc.edu.opendb.rpc.Reply;
