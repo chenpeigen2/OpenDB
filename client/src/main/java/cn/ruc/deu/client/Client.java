@@ -45,9 +45,9 @@ public class Client {
     }
 
     /**
-     * Say hello to server.
+     * exec
      */
-    public void greet(String name) {
+    public void exec(String name) {
         logger.info("Will try to greet " + name + " ...");
         Request request = Request.newBuilder().setCommand(SQLConstant.DELETE).build();
         Reply response;
@@ -93,7 +93,7 @@ public class Client {
                 .build();
         try {
             Client client = new Client(channel);
-            client.greet(user);
+            client.exec(user);
         } finally {
             // ManagedChannels use resources like threads and TCP connections. To prevent leaking these
             // resources the channel should be shut down when it will no longer be used. If it may be used
