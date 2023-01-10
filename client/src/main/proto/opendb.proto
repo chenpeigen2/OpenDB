@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "cn.ruc.edu.opendb.rpc";
+option java_outer_classname = "OpenDBProto";
+option objc_class_prefix = "HLW";
+
+// define using as an import
+package rpc;
+
+service OpenDBService {
+  rpc exec (Request) returns (Reply) {}
+}
+
+// The request message containing the user's name.
+message Request {
+  string command = 1;
+}
+
+// The response message containing the greetings
+message Reply {
+  string message = 1;
+}
+
