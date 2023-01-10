@@ -46,18 +46,12 @@ public class Server {
         }
     }
 
-    /**
-     * Main launches the server from the command line.
-     */
     public static void main(String[] args) throws IOException, InterruptedException {
         final Server server = new Server();
         server.start();
         server.blockUntilShutdown();
     }
 
-    /**
-     * Await termination on the main thread since the grpc library uses daemon threads.
-     */
     private void blockUntilShutdown() throws InterruptedException {
         if (server != null) {
             server.awaitTermination();
@@ -71,7 +65,10 @@ public class Server {
         @Override
         public void exec(Request request, StreamObserver<Reply> responseObserver) {
             String command = request.getCommand();
-            Reply reply = Reply.newBuilder().setMessage("" + mParseEngine.execute(command)).build();
+            var msg = "" + mParseEngine.execute(command);
+            System.out.println(msg);
+            System.out.println("================msg send===================");
+            Reply reply = Reply.newBuilder().setMessage(msg).build();
             responseObserver.onNext(reply);
             responseObserver.onCompleted();
         }
