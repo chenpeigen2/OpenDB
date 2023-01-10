@@ -17,7 +17,6 @@ val protobufVersion = "3.21.7"
 val protocVersion = protobufVersion
 
 dependencies {
-    implementation(project(":server"))
     implementation("com.google.code.gson:gson:2.10")
     implementation("commons-io:commons-io:2.11.0")
     implementation("io.grpc:grpc-protobuf:$grpcVersion")
