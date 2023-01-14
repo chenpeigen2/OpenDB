@@ -14,7 +14,7 @@ class ParseEngineTest {
      */
     @Test
     public void test01() {
-        boolean flag = parseEngine.execute(SQLConstant.CREATE_DB);
+        boolean flag = parseEngine.execute(SQLConstant.CREATE_DB).isSuccess();
         assertTrue(flag);
     }
 
@@ -23,7 +23,7 @@ class ParseEngineTest {
      */
     @Test
     public void test02() {
-        boolean flag = parseEngine.execute(SQLConstant.DROP_DB);
+        boolean flag = parseEngine.execute(SQLConstant.DROP_DB).isSuccess();
         assertTrue(flag);
     }
 
@@ -32,7 +32,7 @@ class ParseEngineTest {
      */
     @Test
     public void test03() {
-        boolean flag = parseEngine.execute(SQLConstant.USE_DB);
+        boolean flag = parseEngine.execute(SQLConstant.USE_DB).isSuccess();
         assertTrue(flag);
     }
 
@@ -42,7 +42,7 @@ class ParseEngineTest {
     @Test
     public void test04() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.CREATE_TABLE);
+        boolean flag = parseEngine.execute(SQLConstant.CREATE_TABLE).isSuccess();
         assertTrue(flag);
     }
 
@@ -52,7 +52,7 @@ class ParseEngineTest {
     @Test
     public void test05() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.DROP_TABLE);
+        boolean flag = parseEngine.execute(SQLConstant.DROP_TABLE).isSuccess();
         assertTrue(flag);
     }
 
@@ -62,7 +62,7 @@ class ParseEngineTest {
     @Test
     public void test06() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.ALTER_TABLE);
+        boolean flag = parseEngine.execute(SQLConstant.ALTER_TABLE).isSuccess();
         assertTrue(flag);
     }
 
@@ -72,7 +72,7 @@ class ParseEngineTest {
     @Test
     public void test07() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.INSERT);
+        boolean flag = parseEngine.execute(SQLConstant.INSERT).isSuccess();
         assertTrue(flag);
     }
 
@@ -82,7 +82,7 @@ class ParseEngineTest {
     @Test
     public void test08() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.UPDATE);
+        boolean flag = parseEngine.execute(SQLConstant.UPDATE).isSuccess();
         assertTrue(flag);
     }
 
@@ -92,7 +92,7 @@ class ParseEngineTest {
     @Test
     public void test09() {
         test03(); // use it
-        boolean flag = parseEngine.execute(SQLConstant.DELETE);
+        boolean flag = parseEngine.execute(SQLConstant.DELETE).isSuccess();
         assertTrue(flag);
     }
 }

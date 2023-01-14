@@ -3,7 +3,10 @@ package cn.ruc.edu.server;
 import cn.ruc.edu.opendb.rpc.OpenDBServiceGrpc;
 import cn.ruc.edu.opendb.rpc.Reply;
 import cn.ruc.edu.opendb.rpc.Request;
+import cn.ruc.edu.server.api.SQLResponse;
 import cn.ruc.edu.server.engine.ParseEngine;
+import cn.ruc.edu.server.utils.JsonUtils;
+import com.google.gson.Gson;
 import io.grpc.ServerBuilder;
 import io.grpc.stub.StreamObserver;
 
@@ -62,10 +65,13 @@ public class Server {
 
         ParseEngine mParseEngine = new ParseEngine();
 
+        private final Gson gson = JsonUtils.getJson();
+
         @Override
         public void exec(Request request, StreamObserver<Reply> responseObserver) {
             String command = request.getCommand();
-            var msg = "" + mParseEngine.execute(command);
+            SQLResponse response = mParseEngine.execute(command);
+            String msg = gson.toJson(response);
             System.out.println(msg);
             System.out.println("================msg send===================");
             Reply reply = Reply.newBuilder().setMessage(msg).build();
