@@ -48,14 +48,34 @@ public class Client {
                 .build();
         try {
             Client client = new Client(channel);
-            client.exec(SQLConstant.CREATE_DB);
 
+            String ans = null;
 
-//            SQLResponse response = gson.fromJson(abc, SQLResponse.class);
-//            if (response.isSuccess()) {
-//                String ans = client.exec(sql);
-//                System.out.println(ans);
-//            }
+            ans = client.exec(SQLConstant.DROP_DB);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.CREATE_DB);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.USE_DB);
+            System.out.println(ans);
+
+            ans = client.exec(SQLConstant.CREATE_TABLE);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.ALTER_TABLE);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.DROP_TABLE);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.CREATE_TABLE);
+            System.out.println(ans);
+
+            ans = client.exec(SQLConstant.INSERT);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.UPDATE);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.SELECT);
+            System.out.println(ans);
+            ans = client.exec(SQLConstant.DELETE);
+            System.out.println(ans);
+
         } finally {
             channel.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
         }
