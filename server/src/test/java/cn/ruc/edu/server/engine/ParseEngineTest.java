@@ -95,4 +95,26 @@ class ParseEngineTest {
         boolean flag = parseEngine.execute(SQLConstant.DELETE).isSuccess();
         assertTrue(flag);
     }
+
+
+    @Test
+    public void test10() {
+        test03(); // use it;
+        var resp = parseEngine.execute(SQLConstant.SELECT);
+        String expected = """
+                SQLResponse{success=true, data=[
+                  {
+                    "values": [
+                      1.0,
+                      "peter",
+                      "a",
+                      "Jan 10, 2023, 9:24:36 PM"
+                    ],
+                    "table_name": "stuinfo",
+                    "key": 1
+                  }
+                ]}
+                """;
+        assertEquals(expected.trim(), resp.toString());
+    }
 }
