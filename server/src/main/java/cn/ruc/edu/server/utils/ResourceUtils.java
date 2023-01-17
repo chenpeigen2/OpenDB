@@ -20,6 +20,7 @@ public final class ResourceUtils {
         try {
             return FileUtils.readFileToString(file, StandardCharsets.UTF_8);
         } catch (IOException e) {
+            e.printStackTrace();
             return null;
         }
     }

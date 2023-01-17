@@ -1,45 +1,4 @@
 {
   "db_name": "monkey",
-  "lastModify": "Jan 10, 2023, 9:22:30 PM",
-  "tables": [
-    {
-      "table_name": "stuinfo",
-      "lastModify": "Jan 10, 2023, 9:23:03 PM",
-      "column": {
-        "0": {
-          "column_name": "stuId",
-          "type": "java.lang.Integer",
-          "canEmpty": false
-        },
-        "1": {
-          "column_name": "stuName",
-          "type": "java.lang.String",
-          "canEmpty": false
-        },
-        "2": {
-          "column_name": "gender",
-          "type": "java.lang.Character",
-          "canEmpty": false
-        },
-        "3": {
-          "column_name": "bornDate",
-          "type": "java.util.Date",
-          "canEmpty": false
-        }
-      },
-      "rows": [
-        {
-          "values": [
-            1,
-            "peter",
-            "a",
-            "Jan 10, 2023, 9:24:36 PM"
-          ],
-          "table_name": "stuinfo",
-          "key": 1
-        }
-      ],
-      "db_name": "monkey"
-    }
-  ]
+  "lastModify": "Jan 17, 2023, 3:23:19 PM"
 }
