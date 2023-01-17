@@ -7,10 +7,10 @@ import cn.ruc.edu.server.exception.ConnectException;
 
 public class SQLClientImpl implements SQLClient {
 
-    private final ParseEngine mPraseEngine;
+    private final ParseEngine mParseEngine;
 
     public SQLClientImpl() {
-        this.mPraseEngine = new ParseEngine();
+        this.mParseEngine = new ParseEngine();
     }
 
     private String url;
@@ -36,7 +36,7 @@ public class SQLClientImpl implements SQLClient {
     @Override
     public SQLResponse execute(String sql) {
         if (!connect) throw new ConnectException("error connect");
-        mPraseEngine.execute(sql);
+        mParseEngine.execute(sql);
         return null;
     }
 }
